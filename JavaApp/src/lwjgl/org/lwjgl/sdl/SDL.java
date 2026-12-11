@@ -18,6 +18,9 @@ public final class SDL {
 
     static {
         System.out.println("[SDL3 TRACE] SDL class init BEGIN");
+        System.out.println("[SDL3 TRACE] bridge register BEGIN");
+        System.loadLibrary("SDL3BridgeReg");
+        System.out.println("[SDL3 TRACE] bridge register END");
         System.out.println("[SDL3 TRACE] nativePrepare BEGIN");
         SDL3Bridge.nativePrepare();
         System.out.println("[SDL3 TRACE] nativePrepare END");

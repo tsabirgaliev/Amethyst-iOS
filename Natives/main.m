@@ -234,6 +234,7 @@ void init_setupMultiDir() {
     [fm createSymbolicLinkAtPath:lasmPath withDestinationPath:multidirPath error:nil];
     [fm changeCurrentDirectoryPath:lasmPath];
     setenv("POJAV_GAME_DIR", lasmPath.UTF8String, 1);
+    setenv("GAME_DIR", lasmPath.UTF8String, 1);
 }
 
 void init_setupResolvConf() {
@@ -268,6 +269,7 @@ void init_setupHomeDirectory() {
     }
     
     setenv("POJAV_HOME", realpath(homeDir.UTF8String, NULL), 1);
+    setenv("AME_HOME", realpath(homeDir.UTF8String, NULL), 1);
 }
 
 int main(int argc, char *argv[]) {

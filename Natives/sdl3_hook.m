@@ -144,8 +144,9 @@ static void AMApplyPixelFilter(UIView *view) {
 void AmethystSDL3ApplyResolutionScale(void) {
     UIView *view = gSDLView;
     const char *renderer = getenv("AME_RENDERER");
+    if (renderer == NULL) renderer = getenv("RENDERER");
     // MobileGL sizes its own surface
-    if (view == nil || (renderer != NULL && !strcmp(renderer, RENDERER_NAME_MOBILEGL))) return;
+    if (view == nil || (renderer != NULL && !strcmp(renderer, RENDERER_NAME_MOBILEGLUES))) return;
 
     CGFloat base = view.window.screen.scale;
     if (base <= 0) base = UIScreen.mainScreen.scale;
@@ -690,7 +691,7 @@ Java_org_lwjgl_sdl_SDL3Bridge_nativeSetGrabbing(JNIEnv *env, jclass clazz, jbool
     Java_org_lwjgl_glfw_CallbackBridge_nativeSetGrabbing(env, clazz, grabbing, 0.0f, 0.0f);
 }
 
-extern volatile bool AMControllerPassthrough;
+volatile bool AMControllerPassthrough = false;
 
 JNIEXPORT void JNICALL
 Java_org_lwjgl_sdl_SDL3Bridge_nativeSetControllerPassthrough(JNIEnv *env, jclass clazz, jboolean passthrough) {
