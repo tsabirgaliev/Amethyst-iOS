@@ -56,3 +56,10 @@ On the iOS Simulator, both 26.4 backends are blocked:
 Real iPad hardware (GLES 3.2, working MoltenVK) needs testing; the simulator
 cannot validate either backend. This is now a graphics-backend issue, not a
 missing-runtime one.
+
+### MoltenVK update attempt
+
+MoltenVK 1.4.2 (latest, iOS arm64 from Khronos) was retagged for the simulator
+and substituted for the bundled build. It fails at the same
+`MTLSimDevice minimumTextureBufferAlignmentForPixelFormat:` assertion, so the
+simulator's Metal driver—not the MoltenVK version—is the blocker.
